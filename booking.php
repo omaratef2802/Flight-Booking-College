@@ -26,7 +26,7 @@ $sql = "SELECT f.id, f.flight_number, f.departure_at, f.arrival_at, f.price, f.s
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "i", $flightId);
 mysqli_stmt_execute($stmt);
-$flight = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+$flight = stmt_row($stmt);
 mysqli_stmt_close($stmt);
 
 if (!$flight || $flight["status"] !== "Scheduled" || (int)$flight["seats_available"] < $passengers || strtotime($flight["departure_at"]) <= time()) {
