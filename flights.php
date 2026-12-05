@@ -12,7 +12,7 @@ $sql="SELECT f.*,al.name airline_name,al.code airline_code,dep.city departure_ci
 FROM flights f JOIN airlines al ON al.id=f.airline_id JOIN airports dep ON dep.id=f.departure_airport_id JOIN airports arr ON arr.id=f.arrival_airport_id
 WHERE f.status='Scheduled' AND DATE(f.departure_at)=? AND dep.code=? AND arr.code=? AND f.seats_available>=? AND f.departure_at>NOW() ORDER BY f.departure_at";
 $stmt=mysqli_prepare($conn,$sql); mysqli_stmt_bind_param($stmt,"sssi",$date,$origin,$destination,$passengers); mysqli_stmt_execute($stmt);
-$res=mysqli_stmt_get_result($stmt); while($row=mysqli_fetch_assoc($res))$flights[]=$row; mysqli_stmt_close($stmt);
+$flights=stmt_rows($stmt); mysqli_stmt_close($stmt);
 }
 include "includes/header.php";
 ?>
