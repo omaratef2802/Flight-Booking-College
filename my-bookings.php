@@ -3,7 +3,7 @@ require_once "includes/functions.php";
 if(!logged_in()){set_flash("Please log in to view your bookings.","warning");redirect("account.php?action=login");}
 $pageTitle="My bookings";$uid=user_id();
 $sql="SELECT b.*,f.flight_number,f.departure_at,dep.code dep_code,arr.code arr_code FROM bookings b JOIN flights f ON f.id=b.flight_id JOIN airports dep ON dep.id=f.departure_airport_id JOIN airports arr ON arr.id=f.arrival_airport_id WHERE b.user_id=? ORDER BY b.created_at DESC";
-$s=mysqli_prepare($conn,$sql);mysqli_stmt_bind_param($s,"i",$uid);mysqli_stmt_execute($s);$res=mysqli_stmt_get_result($s);$items=[];while($r=mysqli_fetch_assoc($res))$items[]=$r;mysqli_stmt_close($s);
+$s=mysqli_prepare($conn,$sql);mysqli_stmt_bind_param($s,"i",$uid);mysqli_stmt_execute($s);$items=stmt_rows($s);mysqli_stmt_close($s);
 include "includes/header.php";
 ?>
 <section class="page-banner"><div class="container"><h1>My bookings</h1><p>View your trips, payment status and tickets.</p></div></section>
