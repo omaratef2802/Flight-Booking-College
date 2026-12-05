@@ -2,6 +2,10 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+if (!extension_loaded("mysqli")) {
+    http_response_code(500);
+    exit("<h1>PHP MySQLi extension is not enabled</h1><p>Enable the mysqli extension in your XAMPP PHP configuration, then restart Apache.</p>");
+}
 mysqli_report(MYSQLI_REPORT_OFF);
 $dbHost = "localhost";
 $dbUser = "root";
