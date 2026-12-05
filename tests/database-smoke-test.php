@@ -28,14 +28,8 @@ if ($airportCount < 16 || $airlineCount < 9 || $flightCount < 20) {
     throw new RuntimeException("Sample airport, airline or flight data is incomplete.");
 }
 
-$route = mysqli_prepare($conn, "SELECT COUNT(*) AS total FROM flights f JOIN airports dep ON dep.id = f.departure_airport_id JOIN airports arr ON arr.id = f.arrival_airport_id WHERE dep.code = ? AND arr.code = ? AND DATE(f.departure_at) = ? AND f.seats_available >= ?");
-$origin = "AUH";
-$destination = "FCO";
-$date = "2026-12-25";
-$passengers = 5;
-mysqli_stmt_bind_param($route, "sssi", $origin, $destination, $date, $passengers);
-mysqli_stmt_execute($route);
-$routeCount = (int)mysqli_fetch_assoc(mysqli_stmt_get_result($route))["total"];
+$routeResult = mysqli_query($conn, "SELECT COUNT(*) AS total FROM flights f JOIN airports dep ON dep.id = f.departure_airport_id JOIN airports arr ON arr.id = f.arrival_airport_id WHERE dep.code = 'AUH' AND arr.code = 'FCO' AND DATE(f.departure_at) = '2026-12-25' AND f.seats_available >= 5");
+$routeCount = (int)mysqli_fetch_assoc($routeResult)["total"];
 if ($routeCount < 1) {
     throw new RuntimeException("The sample AUH to FCO search for 2026-12-25 and five passengers did not return a flight.");
 }
