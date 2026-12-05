@@ -12,11 +12,11 @@ if(strlen($name)<2)$errors[]="Enter your full name.";
 if(!filter_var($email,FILTER_VALIDATE_EMAIL))$errors[]="Enter a valid email.";
 if(strlen($pass)<8)$errors[]="Password must be at least 8 characters.";
 if($pass!==$confirm)$errors[]="Password confirmation does not match.";
-if(!$errors){$check=mysqli_prepare($conn,"SELECT id FROM users WHERE email=?");mysqli_stmt_bind_param($check,"s",$email);mysqli_stmt_execute($check);$exists=mysqli_fetch_assoc(mysqli_stmt_get_result($check));mysqli_stmt_close($check);
+if(!$errors){$check=mysqli_prepare($conn,"SELECT id FROM users WHERE email=?");mysqli_stmt_bind_param($check,"s",$email);mysqli_stmt_execute($check);$exists=stmt_row($check);mysqli_stmt_close($check);
 if($exists)$errors[]="This email already has an account.";
 else{$hash=password_hash($pass,PASSWORD_DEFAULT);$stmt=mysqli_prepare($conn,"INSERT INTO users(full_name,email,phone,password) VALUES(?,?,?,?)");mysqli_stmt_bind_param($stmt,"ssss",$name,$email,$phone,$hash);if(mysqli_stmt_execute($stmt)){mysqli_stmt_close($stmt);set_flash("Account created. Please log in.");redirect("account.php?action=login");}$errors[]="Could not create the account.";mysqli_stmt_close($stmt);}}
 }else{
-$pass=$_POST["password"]??"";$stmt=mysqli_prepare($conn,"SELECT id,full_name,email,password,role FROM users WHERE email=? LIMIT 1");mysqli_stmt_bind_param($stmt,"s",$email);mysqli_stmt_execute($stmt);$user=mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));mysqli_stmt_close($stmt);
+$pass=$_POST["password"]??"";$stmt=mysqli_prepare($conn,"SELECT id,full_name,email,password,role FROM users WHERE email=? LIMIT 1");mysqli_stmt_bind_param($stmt,"s",$email);mysqli_stmt_execute($stmt);$user=stmt_row($stmt);mysqli_stmt_close($stmt);
 if($user&&password_verify($pass,$user["password"])){session_regenerate_id(true);$_SESSION["user_id"]=(int)$user["id"];$_SESSION["user_name"]=$user["full_name"];$_SESSION["user_email"]=$user["email"];$_SESSION["user_role"]=$user["role"];set_flash("Welcome back, ".$user["full_name"].".");redirect($user["role"]==="admin"?"admin/dashboard.php":"index.php");}
 $error="Email or password is incorrect.";
 }
