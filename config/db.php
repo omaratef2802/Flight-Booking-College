@@ -3,9 +3,23 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 mysqli_report(MYSQLI_REPORT_OFF);
-$conn = mysqli_connect("localhost", "root", "", "flight_booking");
+$dbHost = "localhost";
+$dbUser = "root";
+$dbPassword = "";
+$dbName = "flight_booking_v2";
+$conn = mysqli_connect($dbHost, $dbUser, $dbPassword);
 if (!$conn) {
-    die("Database connection failed. Start MySQL in XAMPP and check config/db.php: " . mysqli_connect_error());
+    http_response_code(500);
+    exit("<h1>MySQL connection failed</h1><p>Start MySQL from XAMPP, then check config/db.php.</p><p>Details: " . htmlspecialchars(mysqli_connect_error(), ENT_QUOTES, "UTF-8") . "</p>");
+}
+$createDatabase = "CREATE DATABASE IF NOT EXISTS " . $dbName . " CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci";
+if (!mysqli_query($conn, $createDatabase)) {
+    http_response_code(500);
+    exit("<h1>Could not create the project database</h1><p>Make sure your MySQL user can create databases.</p><p>Details: " . htmlspecialchars(mysqli_error($conn), ENT_QUOTES, "UTF-8") . "</p>");
+}
+if (!mysqli_select_db($conn, $dbName)) {
+    http_response_code(500);
+    exit("<h1>Could not select the project database.</h1>");
 }
 mysqli_set_charset($conn, "utf8mb4");
 date_default_timezone_set("Africa/Cairo");
