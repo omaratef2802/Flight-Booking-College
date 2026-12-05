@@ -32,5 +32,6 @@ $isRegister=$action==="register";$pageTitle=$isRegister?"Create account":"Log in
 <div class="field"><label>Password</label><input type="password" name="password" minlength="<?= $isRegister?8:1 ?>" required></div>
 <?php if($isRegister): ?><div class="field"><label>Confirm password</label><input type="password" name="confirm_password" minlength="8" required></div><?php endif; ?>
 <button class="btn btn-block" type="submit"><?= $isRegister?"Create account":"Log in" ?></button></form>
-<p class="muted"><?= $isRegister?'Already registered? <a href="account.php?action=login">Log in</a>':'New to SkyWay? <a href="account.php?action=register">Create an account</a>' ?></p>
-</section><?php include "includes/footer.php"; ?>
+<p class="muted">
+<?php if($isRegister): ?>Already registered? <a href="account.php?action=login">Log in</a><?php else: ?>New to SkyWay? <a href="account.php?action=register">Create an account</a><?php endif; ?>
+</p></section><?php include "includes/footer.php"; ?>
