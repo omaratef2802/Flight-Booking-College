@@ -6,7 +6,7 @@ verify_csrf();$bookingId=(int)($_POST["booking_id"]??0);$method=$_POST["payment_
 if(!in_array($method,["Card","Bank Transfer","Wallet"],true)||!in_array($result,["success","failed"],true)){set_flash("Invalid demo payment.","danger");redirect("my-bookings.php");}
 mysqli_begin_transaction($conn);
 try{
-$uid=user_id();$s=mysqli_prepare($conn,"SELECT id,flight_id,passengers,booking_status,payment_status FROM bookings WHERE id=? AND user_id=? FOR UPDATE");mysqli_stmt_bind_param($s,"ii",$bookingId,$uid);mysqli_stmt_execute($s);$b=mysqli_fetch_assoc(mysqli_stmt_get_result($s));mysqli_stmt_close($s);
+$uid=user_id();$s=mysqli_prepare($conn,"SELECT id,flight_id,passengers,booking_status,payment_status FROM bookings WHERE id=? AND user_id=? FOR UPDATE");mysqli_stmt_bind_param($s,"ii",$bookingId,$uid);mysqli_stmt_execute($s);$b=stmt_row($s);mysqli_stmt_close($s);
 if(!$b||$b["booking_status"]!=="Pending"||$b["payment_status"]!=="Pending")throw new Exception("This booking cannot be paid again.");
 $pstatus=$result==="success"?"Completed":"Failed";$bstatus=$result==="success"?"Confirmed":"Cancelled";$tx="DEMO-".strtoupper(bin2hex(random_bytes(5)));
 $p=mysqli_prepare($conn,"INSERT INTO payments(booking_id,payment_method,transaction_reference,amount,payment_status) SELECT id,?,?,total_price,? FROM bookings WHERE id=?");mysqli_stmt_bind_param($p,"sssi",$method,$tx,$pstatus,$bookingId);if(!mysqli_stmt_execute($p))throw new Exception("Could not save payment result.");mysqli_stmt_close($p);
