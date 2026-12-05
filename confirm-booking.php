@@ -59,7 +59,7 @@ try {
     if (!$flightStmt) throw new Exception("Could not read flight availability.");
     mysqli_stmt_bind_param($flightStmt, "i", $flightId);
     mysqli_stmt_execute($flightStmt);
-    $flight = mysqli_fetch_assoc(mysqli_stmt_get_result($flightStmt));
+    $flight = stmt_row($flightStmt);
     mysqli_stmt_close($flightStmt);
 
     if (!$flight || $flight["status"] !== "Scheduled" ||
@@ -73,7 +73,7 @@ try {
     if (!$userStmt) throw new Exception("Could not read your account details.");
     mysqli_stmt_bind_param($userStmt, "i", $userId);
     mysqli_stmt_execute($userStmt);
-    $user = mysqli_fetch_assoc(mysqli_stmt_get_result($userStmt));
+    $user = stmt_row($userStmt);
     mysqli_stmt_close($userStmt);
     if (!$user) throw new Exception("Your account could not be found. Please log in again.");
 
