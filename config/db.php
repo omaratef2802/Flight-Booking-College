@@ -14,14 +14,10 @@ $dbName = "flight_booking_v2";
 $dbPort = 3309;
 
 $conn = @mysqli_connect($dbHost, $dbUser, $dbPassword, null, $dbPort);
-if (!$conn) {
-    $dbPort = 3306;
-    $conn = @mysqli_connect($dbHost, $dbUser, $dbPassword, null, $dbPort);
-}
 
 if (!$conn) {
     http_response_code(500);
-    exit("<h1>MySQL connection failed</h1><p>Start MySQL from XAMPP and check the username, password and port in config/db.php. The project tried ports 3309 and 3306.</p><p>Details: " . htmlspecialchars(mysqli_connect_error(), ENT_QUOTES, "UTF-8") . "</p>");
+    exit("<h1>MySQL connection failed</h1><p>Start MySQL in XAMPP and make sure it is configured to use port 3309.</p><p>Details: " . htmlspecialchars(mysqli_connect_error(), ENT_QUOTES, "UTF-8") . "</p>");
 }
 $createDatabase = "CREATE DATABASE IF NOT EXISTS " . $dbName . " CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci";
 if (!mysqli_query($conn, $createDatabase)) {
