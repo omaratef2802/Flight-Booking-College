@@ -6,7 +6,7 @@ $sql="SELECT b.*,f.flight_number,f.departure_at,f.arrival_at,al.name airline_nam
 FROM bookings b JOIN flights f ON f.id=b.flight_id JOIN airlines al ON al.id=f.airline_id
 JOIN airports dep ON dep.id=f.departure_airport_id JOIN airports arr ON arr.id=f.arrival_airport_id
 WHERE b.id=? AND b.user_id=? AND b.booking_status='Confirmed' AND b.payment_status='Completed' LIMIT 1";
-$s=mysqli_prepare($conn,$sql);mysqli_stmt_bind_param($s,"ii",$id,$uid);mysqli_stmt_execute($s);$t=mysqli_fetch_assoc(mysqli_stmt_get_result($s));mysqli_stmt_close($s);
+$s=mysqli_prepare($conn,$sql);mysqli_stmt_bind_param($s,"ii",$id,$uid);mysqli_stmt_execute($s);$t=stmt_row($s);mysqli_stmt_close($s);
 if(!$t){set_flash("Confirmed ticket not found.","danger");redirect("my-bookings.php");}
 $pageTitle="E-ticket";include "includes/header.php";
 ?>
