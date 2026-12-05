@@ -32,13 +32,13 @@ Change the demo password before using this project outside your local college de
 - Search future flights by departure airport, destination, date and passenger count.
 - View flight schedule, airline, route, fare and remaining seats.
 - Enter details for each passenger.
-- Reserve seats and create a booking reference.
+- Enter passenger details for every traveler, reserve seats and create a booking reference.
 - Complete a simulated payment using Card, Bank Transfer or Wallet.
-- View booking history and the confirmed e-ticket.
+- View booking history, cancel an unpaid booking and open the confirmed e-ticket.
 
 ### Administration
 - Dashboard totals for users, flights, airports and bookings.
-- Add and cancel flight schedules.
+- Add, edit and cancel flight schedules (cancellation is blocked while bookings are active).
 - Add airports and airlines.
 - Review customer bookings and payment status.
 
@@ -61,6 +61,7 @@ flight-details.php      Flight details
 account.php             Registration and login
 booking.php             Passenger information form
 confirm-booking.php     Transactional booking and seat reservation
+cancel-booking.php      Cancel unpaid customer bookings
 payment.php             Demo payment
 my-bookings.php         Customer booking history
 ticket.php              Confirmed e-ticket
