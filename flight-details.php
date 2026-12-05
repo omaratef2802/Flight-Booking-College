@@ -4,7 +4,7 @@ $id=(int)($_GET["id"]??0); $passengers=(int)($_GET["passengers"]??1);
 if($passengers<1||$passengers>6)$passengers=1;
 $sql="SELECT f.*,al.name airline_name,al.code airline_code,dep.city departure_city,dep.code departure_code,arr.city arrival_city,arr.code arrival_code
 FROM flights f JOIN airlines al ON al.id=f.airline_id JOIN airports dep ON dep.id=f.departure_airport_id JOIN airports arr ON arr.id=f.arrival_airport_id WHERE f.id=? LIMIT 1";
-$stmt=mysqli_prepare($conn,$sql); mysqli_stmt_bind_param($stmt,"i",$id); mysqli_stmt_execute($stmt); $flight=mysqli_fetch_assoc(mysqli_stmt_get_result($stmt)); mysqli_stmt_close($stmt);
+$stmt=mysqli_prepare($conn,$sql); mysqli_stmt_bind_param($stmt,"i",$id); mysqli_stmt_execute($stmt); $flight=stmt_row($stmt); mysqli_stmt_close($stmt);
 if(!$flight){set_flash("Flight not found.","danger");redirect("index.php");}
 $pageTitle="Flight details"; include "includes/header.php";
 ?>
