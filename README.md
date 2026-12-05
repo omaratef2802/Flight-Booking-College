@@ -15,7 +15,7 @@ The frontend uses normal HTML forms and full-page PHP requests. There is no Java
 4. Open `http://localhost/phpmyadmin`, choose the `flight_booking_v2` database, and import `database/flight_booking.sql`.
 5. Reload the project. When something is missing, open `http://localhost/Flights/system-check.php` to see which database tables are ready.
 
-If your MySQL username or password differs from the default XAMPP settings, update the values in `config/db.php`.
+The project tries MySQL port **3309** first, then **3306**. If your XAMPP uses another port or a different MySQL username/password, update the values in `config/db.php`.
 
 **Important:** The SQL file recreates the tables in `flight_booking_v2`. It is intended for this new project database. The older `flight_booking` database is not used or modified.
 
