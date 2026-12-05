@@ -17,7 +17,7 @@ The frontend uses normal HTML forms and full-page PHP requests. There is no Java
 
 The project tries MySQL port **3309** first, then **3306**. If your XAMPP uses another port or a different MySQL username/password, update the values in `config/db.php`.
 
-**Important:** The SQL file recreates the tables in `flight_booking_v2`. It is intended for this new project database. The older `flight_booking` database is not used or modified.
+**Important:** Importing the SQL file drops and recreates the tables inside `flight_booking_v2`, so it resets this new demo database. It does not touch the older `flight_booking` database, which this project does not use.
 
 ## Demo administrator
 - Email: `admin@flightbooking.com`
