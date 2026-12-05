@@ -1,76 +1,112 @@
 # SkyWay — Flight Booking System
 
-A college flight-booking system built with **HTML, CSS, PHP Native, MySQL and procedural MySQLi**, and intended to run locally with **XAMPP**.
+A responsive flight-booking college project built with **HTML, CSS, PHP Native, MySQL and procedural MySQLi**, intended to run locally with **XAMPP**.
 
-The frontend uses normal HTML forms and full-page PHP requests. There is no JavaScript, no PDO, no Laravel, and no separate API frontend.
+The frontend uses normal HTML forms and full-page PHP requests. There is **no JavaScript, no PDO, no Laravel, no Composer dependency and no separate API frontend**.
 
 ## Requirements
-- XAMPP with Apache, MySQL and PHP 8 or newer.
+
+- XAMPP with Apache, MySQL and PHP 8.0 or newer.
+- MySQLi enabled in PHP.
+- OpenSSL enabled in PHP when using the secure SMTP contact form.
 - phpMyAdmin (included with standard XAMPP).
 
-## Installation on XAMPP
+## Install on XAMPP
+
 1. Copy the project folder into XAMPP's `htdocs`.
 2. Start **Apache** and **MySQL** from the XAMPP Control Panel.
-3. Open the project once, for example `http://localhost/Flights/`. The project creates a separate empty database named `flight_booking_v2`.
-4. Open `http://localhost/phpmyadmin`, choose the `flight_booking_v2` database, and import `database/flight_booking.sql`.
-5. Reload the project. When something is missing, open `http://localhost/Flights/system-check.php` to see which database tables are ready.
+3. Open the project, for example `http://localhost/Flights/`. The project creates a separate database named `flight_booking_v2`.
+4. Open `http://localhost/phpmyadmin`, select `flight_booking_v2`, and import `database/flight_booking.sql`.
+5. Reload the project. Open `http://localhost/Flights/system-check.php` to check the PHP/MySQL connection and required tables.
 
-The project connects to MySQL on port **3309 only**. Make sure XAMPP MySQL is configured to use port 3309. Update the username or password in `config/db.php` only when your local setup differs.
+The project connects to MySQL on port **3309 only**. Make sure your XAMPP MySQL service is configured to use port 3309. Update the host, username or password in `config/db.php` only when your local setup differs.
 
-**Important:** Importing the SQL file drops and recreates the tables inside `flight_booking_v2`, so it resets this new demo database. It does not touch the older `flight_booking` database, which this project does not use.
+**Database warning:** Importing `database/flight_booking.sql` drops and recreates the tables inside `flight_booking_v2`. That resets the demo data in this database. It does not touch the older `flight_booking` database.
+
+## Contact form email setup
+
+The Contact page sends messages through SMTP using native PHP sockets; it does not depend on JavaScript or an installed mail library.
+
+1. Copy `config/mail.example.php` to `config/mail.php`.
+2. Open `config/mail.php` and set your SMTP username, App Password, sender address and destination inbox.
+3. For Gmail, use a Google **App Password** generated for an account with 2-Step Verification enabled. Do not use your normal Gmail password.
+4. Keep `config/mail.php` private. It is excluded by `.gitignore`, so do not force-add it or paste credentials into GitHub.
+5. Make sure the PHP OpenSSL extension is enabled, then submit a test message from the Contact page.
+
+The example config uses Gmail SMTP on port 587 with STARTTLS. You can change the host, port and security mode for another SMTP provider. Local XAMPP does not send email automatically; SMTP credentials and network access are required. The contact page explains when email settings have not been configured.
 
 ## Demo administrator
+
 - Email: `admin@flightbooking.com`
 - Password: `Admin@123`
 
-Change the demo password before using this project outside your local college demonstration.
+Change the demo password before using this project outside a college demonstration.
 
-## Included features
+## Features
 
-### Customer
-- Create an account, log in and log out.
-- Search future flights by departure airport, destination, date and passenger count.
-- View flight schedule, airline, route, fare and remaining seats.
-- Enter details for each passenger.
-- Enter passenger details for every traveler, reserve seats and create a booking reference.
-- Complete a simulated payment using Card, Bank Transfer or Wallet.
-- View booking history, cancel an unpaid booking and open the confirmed e-ticket.
+### Customer experience
+
+- Home page with photo-led hero section and destination cards generated from real upcoming flight records.
+- Search future flights by origin, destination, travel date and passenger count.
+- Filter results by airline and sort by cheapest, earliest or latest departure.
+- Destination pages listing scheduled flights and available seats.
+- Account registration, login and logout.
+- Passenger details for each traveler and transactional seat reservation.
+- Simulated Card, Bank Transfer or Wallet payment; no real payment is collected.
+- Booking history, cancellation of pending unpaid bookings and confirmed demo e-ticket.
+- About page, contact form with SMTP email delivery and a remembered Light/Dark theme switch.
 
 ### Administration
-- Dashboard totals for users, flights, airports and bookings.
+
+- Dashboard totals, upcoming flight count, completed demo-payment totals and recent bookings.
 - Add, edit and cancel flight schedules (cancellation is blocked while bookings are active).
-- Add airports and airlines.
+- Add, edit and remove airport and airline records. Records already used by flights cannot be deleted.
 - Review customer bookings and payment status.
 
-### Seed data
+### Design
+
+- Navy, blue and teal visual identity.
+- Responsive layout for desktop, tablet and mobile.
+- Photo assets are loaded from Unsplash; an internet connection is needed to display those external photos.
+- Theme choice is stored in a first-party cookie and works without JavaScript.
+
+## Sample data
+
 - 16 airports, including AUH (Abu Dhabi) and FCO (Rome).
 - 9 airlines, including Etihad Airways.
 - Sample flights for December 2026 and January 2027.
-- The sample schedule includes AUH → FCO on 25 December 2026 for testing the search example.
+- The sample schedule includes AUH → FCO on 25 December 2026 for testing the earlier five-passenger search example.
 
 ## Project structure
-```
-admin/                  Admin pages
-assets/css/style.css    All project styling
-config/db.php           MySQLi connection
+
+~~~text
+admin/                  Admin pages and management tools
+assets/css/style.css    Shared responsive styling and themes
+config/db.php           MySQLi connection (port 3309)
+config/mail.example.php SMTP settings template (copy to mail.php)
 database/               SQL schema and sample records
-includes/               Shared PHP functions and layouts
-index.php               Home and flight search form
-flights.php             Search results
-flight-details.php      Flight details
+includes/               Shared functions, layout and SMTP mailer
+index.php               Homepage and flight search form
+flights.php              Flight results, filters and sorting
+destination.php         Upcoming flights by destination
+about.php               About SkyWay
+contact.php             Contact form and email sending
+theme.php               Server-side Light/Dark mode switch
 account.php             Registration and login
 booking.php             Passenger information form
 confirm-booking.php     Transactional booking and seat reservation
-cancel-booking.php      Cancel unpaid customer bookings
 payment.php             Demo payment
 my-bookings.php         Customer booking history
 ticket.php              Confirmed e-ticket
 system-check.php        PHP/MySQL setup checker
-```
+tests/                  Database smoke tests
+~~~
 
-## Payment and security notes
-- Demo payment is a simulation only. It does not connect to a real bank or charge a real card.
-- Passwords are stored with PHP's `password_hash()` and checked with `password_verify()`.
+## Security and demonstration notes
+
+- Passwords use PHP `password_hash()` and `password_verify()`.
 - Database writes use procedural MySQLi prepared statements.
 - Forms use session CSRF tokens and output is escaped before display.
-- The project is designed for local learning and demonstration, not production airline operations.
+- Contact input is validated, the sender email is placed in Reply-To, and SMTP credentials stay outside the repository.
+- Demo payment is a simulation only. It does not connect to a real bank, charge a card or issue an actual airline ticket.
+- This project is for learning and college demonstration, not production airline operations.
