@@ -17,7 +17,7 @@ mysqli_commit($conn);set_flash($result==="success"?"Demo payment completed. Book
 }
 $bookingId=(int)($_GET["booking_id"]??0);$uid=user_id();
 $sql="SELECT b.*,f.flight_number,f.departure_at,dep.code dep_code,arr.code arr_code FROM bookings b JOIN flights f ON f.id=b.flight_id JOIN airports dep ON dep.id=f.departure_airport_id JOIN airports arr ON arr.id=f.arrival_airport_id WHERE b.id=? AND b.user_id=? LIMIT 1";
-$s=mysqli_prepare($conn,$sql);mysqli_stmt_bind_param($s,"ii",$bookingId,$uid);mysqli_stmt_execute($s);$booking=mysqli_fetch_assoc(mysqli_stmt_get_result($s));mysqli_stmt_close($s);
+$s=mysqli_prepare($conn,$sql);mysqli_stmt_bind_param($s,"ii",$bookingId,$uid);mysqli_stmt_execute($s);$booking=stmt_row($s);mysqli_stmt_close($s);
 if(!$booking||$booking["booking_status"]!=="Pending"){set_flash("Pending booking not found.","danger");redirect("my-bookings.php");}
 $pageTitle="Demo payment";include "includes/header.php";
 ?>
