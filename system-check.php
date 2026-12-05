@@ -31,6 +31,7 @@ a{color:#2656d8}code{padding:3px 6px;border-radius:5px;background:#edf2fb}
 <tr><td>PHP version</td><td><?= htmlspecialchars(PHP_VERSION, ENT_QUOTES, "UTF-8") ?></td></tr>
 <tr><td>MySQLi extension</td><td class="good">Loaded</td></tr>
 <tr><td>MySQL connection</td><td class="good">Connected</td></tr>
+<tr><td>MySQL port</td><td><?= (int)$dbPort ?></td></tr>
 <tr><td>Project database</td><td><code>flight_booking_v2</code></td></tr>
 <?php foreach ($checks as $table => $ready): ?>
 <tr><td>Table: <?= htmlspecialchars($table, ENT_QUOTES, "UTF-8") ?></td><td class="<?= $ready ? "good" : "bad" ?>"><?= $ready ? "Found" : "Missing" ?></td></tr>
